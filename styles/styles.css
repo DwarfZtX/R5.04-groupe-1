@@ -47,16 +47,16 @@ body {
 }
 
 body.custom-cursor {
-    cursor: var(--dynamic-cursor, auto);
+  cursor: var(--dynamic-cursor, auto);
 }
 
 body.mode-tableau header,
 body.mode-tableau footer {
-    display: none;
+  display: none;
 }
 
 body.mode-tableau main > *:not(.canvas-container):not(.color-control) {
-    display: none;
+  display: none;
 }
 
 h1,
@@ -100,11 +100,46 @@ header {
   top: 0;
   z-index: 10;
   width: 100%;
+  box-sizing: border-box;
 
   display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  padding: 0 25px;
+  align-items: self-start;
+  padding: 20px 25px;
+  user-select: none;
+}
+
+header h1 {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  -webkit-text-stroke: 10px var(--couleur-police);
+  paint-order: stroke fill;
+}
+
+header a {
+  font-family: "Avigea", sans-serif;
+  font-size: 1.6rem;
+  -webkit-text-stroke: 8px var(--couleur-police);
+  paint-order: stroke fill;
+  color: var(--couleur-princ);
+  text-decoration: none;
+}
+
+header a:hover,
+header a:active {
+  filter: drop-shadow(-2px -3px 0px rgba(0, 0, 0, 0.25));
+  scale: 0.97;
+  transition: all 0.3s ease;
+}
+
+header a:active {
+  filter: drop-shadow(3px 0px 0px var(--couleur-princ))
+    drop-shadow(-3px 0px 0px var(--couleur-princ))
+    drop-shadow(0px 3px 0px var(--couleur-princ))
+    drop-shadow(0px -3px 0px var(--couleur-princ));
+  scale: 1;
+  transition: all 0.3s ease;
 }
 
 /*--- Main ---*/
@@ -162,7 +197,9 @@ main {
   overflow: visible;
   cursor: pointer;
   filter: drop-shadow(0 0 0 rgba(0, 0, 0, 0));
-  transition: filter 0.5s ease, scale 0.3s ease;
+  transition:
+    filter 0.5s ease,
+    scale 0.3s ease;
 }
 
 .accueil-flottant-postit .postit-forme {
@@ -200,8 +237,12 @@ main {
   transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
-.postit-texte--1 { transform: translateX(-20px); }
-.postit-texte--2 { transform: translateX(-28px); }
+.postit-texte--1 {
+  transform: translateX(-20px);
+}
+.postit-texte--2 {
+  transform: translateX(-28px);
+}
 
 .accueil-flottant-postit:hover .postit-texte {
   transform: translateX(0);
@@ -226,11 +267,9 @@ main {
   right: 20%;
 }
 
-@media (min-width: 1000px) {
-  .accueil-flottant {
-    width: 180px;
-    height: 240px;
-  }
+.accueil-flottant {
+  width: 180px;
+  height: 240px;
 }
 
 /* -- Color-control -- */
@@ -340,7 +379,320 @@ main {
 }
 
 /*-- section interview --*/
+.main-interviews {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  justify-items: center;
+  align-items: center;
+  gap: 20px;
+  margin: 0 80px;
+}
 
+.section-interviews {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  user-select: none;
+  position: relative;
+  cursor: pointer;
+}
+
+.main-interviews > .interview-section-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+@keyframes deployTop {
+  0% {
+    opacity: 0;
+    transform: translate(0, 60px) rotate(0deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-60px, 15px) rotate(-15deg);
+  }
+}
+
+@keyframes deployBottom {
+  0% {
+    opacity: 1;
+    transform: translate(0, -60px) scale(0.9) rotate(0deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(50px, -50px) scale(1) rotate(15deg);
+  }
+}
+
+.section-interviews .article-interviews:nth-of-type(1) {
+  animation: deployTop 0.8s ease-in-out both;
+  animation-delay: 0.2s;
+  z-index: 1;
+  position: relative;
+  top: 0;
+  left: 0;
+  transition: all 0.3s ease;
+}
+
+.section-interviews .article-interviews:nth-of-type(2) {
+  animation: deployBottom 0.8s ease-in-out both;
+  animation-delay: 0.2s;
+  z-index: 2;
+  position: relative;
+  bottom: 0;
+  right: 0;
+  transition: all 0.3s ease;
+}
+
+.article-interviews {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 140px;
+  padding: 20px 10px;
+
+  border: 1px solid var(--couleur-princ);
+  background-color: var(--couleur-police);
+  transition: all 0.3s ease;
+}
+
+.article-interviews img {
+  width: 100%;
+  max-width: 120px;
+  object-fit: cover;
+  margin-bottom: 15px;
+  border: 2px solid var(--couleur-princ);
+  margin: 0;
+}
+
+.article-interviews h3 {
+  font-size: 1.1rem;
+  padding: 0 20px;
+  text-align: center;
+  margin: 20px 0 0 0;
+  font-family: "Louis George Cafe", sans-serif;
+}
+
+.section-interviews h2 {
+  position: relative;
+  z-index: 1;
+  -webkit-text-stroke: 8px var(--couleur-police);
+  paint-order: stroke fill;
+}
+
+.section-interviews h2::before {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  z-index: -1;
+  -webkit-text-stroke: 14px var(--couleur-princ);
+
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.section-interviews:hover h2::before {
+  opacity: 1;
+}
+
+.section-interviews:hover .article-interviews:nth-of-type(1) {
+  left: -15px;
+  top: -10px;
+}
+
+.section-interviews:hover .article-interviews:nth-of-type(2) {
+  right: -15px;
+  bottom: -10px;
+}
+
+.section-interviews:hover .article-interviews {
+  box-shadow: 0 0 0 2px var(--couleur-princ);
+}
+
+/* section interview-axes */
+body.page_axes {
+  overflow-y: auto;
+}
+
+.page_axes header {
+  min-height: 85px;
+}
+
+.axes_title {
+  font-size: clamp(2rem, 3.5vw, 3.5rem);
+  white-space: nowrap;
+}
+
+.axes_text {
+  width: 78%;
+  max-width: 1100px;
+  margin: 25px auto 30px;
+  font-size: 1rem;
+  line-height: 1.35;
+  text-align: justify;
+}
+
+.axes_cards {
+  position: relative;
+  flex-shrink: 0;
+  width: 90%;
+  height: clamp(390px, 52vh, 600px);
+  margin: 0 auto 120px;
+  isolation: isolate;
+}
+
+.axes_link {
+  position: absolute;
+  left: var(--position-x);
+  top: var(--position-y);
+
+  width: clamp(130px, 12vw, 180px);
+
+  color: var(--couleur-princ);
+  text-decoration: none;
+
+  transform: translate(-50%, -50%) rotate(var(--rotation));
+
+  animation: axes_deploiement 0.65s ease-in-out both;
+  animation-delay: var(--delai);
+}
+
+.axes_link[hidden] {
+  display: none;
+}
+
+.axes_article {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px 12px 16px;
+  gap: 8px;
+
+  border: 1px solid var(--couleur-princ);
+  background-color: var(--couleur-police);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.axes_article .axes_article_img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 0;
+  margin: 0;
+}
+
+.axes_article_title {
+  margin: 4px 0 0;
+  font-family: "Louis George Cafe", sans-serif;
+  font-size: 1rem;
+  font-weight: normal;
+  text-align: center;
+}
+
+.axes_article_text {
+  margin: 0;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+/* Première rangée */
+
+.axes_link:nth-child(1) {
+  --position-x: 10%;
+  --position-y: 32%;
+  --rotation: -9deg;
+  --delai: 0.2s;
+}
+
+.axes_link:nth-child(2) {
+  --position-x: 30%;
+  --position-y:32%;
+  --rotation: 12deg;
+  --delai: 0.4s;
+}
+
+.axes_link:nth-child(3) {
+  --position-x: 50%;
+  --position-y:32%;
+  --rotation: -8deg;
+  --delai: 0.3s;
+}
+
+.axes_link:nth-child(4) {
+  --position-x: 70%;
+  --position-y:32%;
+  --rotation: 12deg;
+  --delai: 0.1s;
+}
+
+.axes_link:nth-child(5) {
+  --position-x: 90%;
+  --position-y:32%;
+  --rotation: -10deg;
+  --delai: 0.45s;
+}
+
+/* Deuxième rangée */
+
+.axes_link:nth-child(6) {
+  --position-x: 30%;
+  --position-y: 92%;
+  --rotation: -9deg;
+  --delai: 0.25s;
+}
+
+.axes_link:nth-child(7) {
+  --position-x: 50%;
+  --position-y: 92%;
+  --rotation: 11deg;
+  --delai: 0.15s;
+}
+
+.axes_link:nth-child(8) {
+  --position-x: 70%;
+  --position-y: 92%;
+  --rotation: -8deg;
+  --delai: 0.35s;
+}
+
+.axes_link:hover,
+.axes_link:focus-visible {
+  z-index: 20;
+}
+
+.axes_link:hover .axes_article {
+    transform: scale(1.06) rotate(calc(-1 * var(--rotation)));
+    box-shadow: 0 0 20px 4px rgba(0, 0, 0, 0.2);
+}
+
+.axes_link:active .axes_article {
+    outline: 2px solid black;
+    outline-offset: 0;
+}
+
+@keyframes axes_deploiement {
+  from {
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(var(--rotation)) scale(0.9);
+  }
+
+  to {
+    left: var(--position-x);
+    top: var(--position-y);
+    transform: translate(-50%, -50%) rotate(var(--rotation)) scale(1);
+  }
+}
+
+/*-- section interview-video --*/
 .interview-part {
   display: flex;
   flex-direction: column;

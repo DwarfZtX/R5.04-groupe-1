@@ -23,7 +23,7 @@ let colorR = 1.0;
 let colorG = 1.0;
 let colorB = 1.0;
 
-let currentTool = "draw";
+let currentTool = null;
 
 function resizeCanvas() {
   canvas.width = window.innerWidth;
@@ -105,6 +105,7 @@ let restoreIndex = -1;
 let ArrayImgPos = [];
 
 function startdraw(event) {
+  if (currentTool === null) return;
   if (
     event.target.closest("#color-control") ||
     event.target.closest(".color-effaceur")
