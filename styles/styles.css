@@ -31,6 +31,11 @@
   font-display: swap;
 }
 
+* {
+    user-select: none;
+    -webkit-user-select: none;
+}
+
 html,
 body {
   margin: 0;
@@ -692,58 +697,124 @@ body.page_axes {
   }
 }
 
-/*-- section interview-video --*/
-.interview-part {
-  display: flex;
-  flex-direction: column;
+/* video section */
+.axes_presentation[hidden],
+.axes_cards[hidden],
+.video-zone[hidden] {
+    display: none;
 }
 
-.interview-part:nth-child(1) {
-  top: 0;
-}
-.interview-part:nth-child(2) {
-  top: 0;
+.axes_link {
+    transition: opacity 0.4s ease;
 }
 
-.interview-card {
-  position: relative;
-  border: 1px solid black;
-  width: 180px;
-  text-align: center;
+.axes_link.carte-masquee {
+    opacity: 0;
+    pointer-events: none;
 }
 
-.interview-card img {
-  margin: 5px;
-  height: 240px;
-  width: 170px;
-  object-fit: cover;
+.axes_link.carte-ouverte {
+    z-index: 30;
 }
 
-/*-- section video --*/
-
-.section-video {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-
-  margin: 0 50px;
-  flex: 1;
+.axes_link.carte-ouverte .axes_article {
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.15);
 }
 
-video {
-  display: flex;
-  width: 66%;
+.axes_article.carte-agrandie {
+    box-sizing: border-box;
+    height: auto;
+    justify-content: flex-start;
+    gap: 15px;
+    padding: 25px;
+    pointer-events: none;
+    align-items: flex-start;
 }
 
-form {
-  background-color: #aaaaaa;
-  user-select: none;
-  width: 180px;
+.axes_article.carte-agrandie .axes_article_img {
+    width: 100%;
+    max-width: none;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
 }
-form p {
-  margin: 0;
-  padding: 0;
+
+.axes_article.carte-agrandie .axes_article_title {
+    font-size: 2rem;
+    text-align: left;
+}
+
+.axes_article.carte-agrandie .axes_article_text {
+    font-size: 1.2rem;
+    text-align: left;
+}
+
+.lecture-ouverte .axes_cards {
+    position: fixed;
+    top: 100px;
+    right: 30px;
+    width: 38vw;
+    height: calc(100vh - 200px);
+    margin: 0;
+    container-type: inline-size;
+}
+
+.lecture-ouverte .axes_link {
+    animation: none;
+    width: 30%;
+    left: calc(4% + var(--colonne) * 30%);
+    top: calc(35px + var(--ligne) * 31cqw - var(--colonne) * 8px);
+    transform: rotate(var(--rotation-lecture));
+    z-index: calc(30 - var(--ligne) * 3 + var(--colonne));
+    container-type: inline-size;
+}
+
+.lecture-ouverte .axes_cards .axes_article {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px;
+    gap: 4px;
+}
+
+.lecture-ouverte .axes_cards .axes_article .axes_article_img {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    margin: 0;
+}
+
+.lecture-ouverte .axes_cards .axes_article_title {
+    margin: 3cqw 0 0;
+    padding: 0;
+    font-size: clamp(0.65rem, 10cqw, 1rem);
+    line-height: 1.15;
+}
+
+.lecture-ouverte .axes_cards .axes_article_text {
+    margin: 0;
+    font-size: clamp(0.55rem, 8cqw, 0.85rem);
+    line-height: 1.2;
+}
+
+.lecture-ouverte .axes_link:hover {
+    z-index: 40;
+}
+
+.lecture-ouverte .axes_link:hover .axes_article {
+    transform: scale(1.05);
+}
+
+.axes_article.carte-agrandie {
+    pointer-events: auto;
+}
+
+.carte-lecteur {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
 }
 
 /*-- Section About --*/
@@ -805,3 +876,10 @@ footer {
   bottom: 0;
   text-align: center;
 }
+
+/* Laisse visibles les cartes sur tout leur trajet. */
+.lecture-ouverte.rangement-en-cours .axes_cards {
+    overflow: visible;
+    z-index: 50;
+}
+
