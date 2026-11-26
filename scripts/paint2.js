@@ -1,4 +1,4 @@
-"use-strict";
+"use strict";
 
 const canvas = document.getElementById("canvas");
 const ctx = canvas.getContext("2d");
@@ -9,6 +9,8 @@ const gridCtx = gridCanvas.getContext("2d");
 const imagetest = new Image();
 imagetest.src = "./ressources/img/spray.png";
 let newimage = null;
+const sprays = new Map();
+let sprayPret = false;
 /*
 const inputColor = document.getElementById("input-color");
 const inputRouge = document.getElementById("input-rouge");
@@ -24,6 +26,10 @@ let colorG = 1.0;
 let colorB = 1.0;
 
 let currentTool = null;
+
+const sonAerographe = new Audio("./ressources/audio/aerographe.wav");
+sonAerographe.preload = "auto";
+sonAerographe.loop = true;
 
 function resizeCanvas() {
   canvas.width = window.innerWidth;
@@ -105,7 +111,7 @@ let restoreIndex = -1;
 let ArrayImgPos = [];
 
 function startdraw(event) {
-  if (currentTool === null) return;
+  if (currentTool === null || event.button !== 0) return;
   if (
     event.target.closest("#color-control") ||
     event.target.closest(".color-effaceur")
@@ -114,11 +120,15 @@ function startdraw(event) {
   }
 
   if (currentTool === "draw") {
-    newimage = colorize(imagetest, colorR, colorG, colorB);
+    if (!sprayPret) return;
+    newimage = recupererSpray(colorR, colorG, colorB);
+    sonAerographe.play().catch(() => {});
   }
 
-  //newimage = colorize(imagetest,Math.round(Math.random()),Math.round(Math.random()),Math.round(Math.random()))
-  newimage = colorize(imagetest, colorR, colorG, colorB);
+  const rect = canvas.getBoundingClientRect();
+  lastMouse.x = event.clientX - rect.left;
+  lastMouse.y = event.clientY - rect.top;
+
   draw();
   if (!addInterval) {
     addInterval = setInterval(draw, 1);
@@ -144,13 +154,15 @@ function draw() {
 }
 
 async function stopdraw(event) {
+  sonAerographe.pause();
+  sonAerographe.currentTime = 0;
   if (addInterval) {
     clearInterval(addInterval);
     addInterval = null;
   }
 
   if (event.type != "mouseout") {
-    console.log(ArrayImgPos);
+    // Les positions restent disponibles sans imprimer toute la liste à chaque trait.
 
     /*restoreArray.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
         restoreIndex+=1;
@@ -170,6 +182,10 @@ document.addEventListener("mousemove", (event) => {
 document.addEventListener("mouseup", stopdraw);
 document.addEventListener("touchdown", stopdraw);
 document.addEventListener("mouseleave", stopdraw);
+window.addEventListener("blur", stopdraw);
+document.addEventListener("visibilitychange", (event) => {
+  if (document.hidden) stopdraw(event);
+});
 window.addEventListener("mouseup", stopdraw); // au cas où on relâche en dehors du canvas
 
 if (effaceurDiv) {
@@ -241,12 +257,13 @@ function restore(){
 }*/
 
 const colorize = (image, r, g, b) => {
-  const imageSize = image.width;
+  // Le spray est affiché en 100 × 100 : inutile de traiter une grande image.
+  const imageSize = 100;
 
   const offscreen = new OffscreenCanvas(imageSize, imageSize);
   const ctx = offscreen.getContext("2d");
 
-  ctx.drawImage(image, 0, 0);
+  ctx.drawImage(image, 0, 0, imageSize, imageSize);
 
   const imageData = ctx.getImageData(0, 0, imageSize, imageSize);
 
@@ -260,3 +277,29 @@ const colorize = (image, r, g, b) => {
 
   return offscreen;
 };
+
+function recupererSpray(r, g, b) {
+  const cle = r + "," + g + "," + b;
+  if (!sprays.has(cle)) {
+    sprays.set(cle, colorize(imagetest, r, g, b));
+  }
+  return sprays.get(cle);
+}
+
+function preparerSprays() {
+  if (sprayPret || !imagetest.naturalWidth) return;
+
+  recupererSpray(1, 0, 7 / 255);
+  recupererSpray(29 / 255, 176 / 255, 252 / 255);
+  recupererSpray(1, 119 / 255, 0);
+  recupererSpray(1, 0, 203 / 255);
+  recupererSpray(1, 1, 1);
+
+  sprayPret = true;
+  newimage = recupererSpray(colorR, colorG, colorB);
+}
+
+imagetest.addEventListener("load", preparerSprays);
+if (imagetest.complete && imagetest.naturalWidth) {
+  preparerSprays();
+}
