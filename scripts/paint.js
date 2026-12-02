@@ -7,7 +7,7 @@ const gridCanvas = document.getElementById("gridCanvas");
 const gridCtx = gridCanvas.getContext("2d");
 
 const imagetest = new Image();
-imagetest.src = "./ressources/img/spray.png";
+imagetest.src = "./assets/img/spray.png";
 let newimage = null;
 const sprays = new Map();
 let sprayPret = false;
@@ -27,7 +27,7 @@ let colorB = 1.0;
 
 let currentTool = null;
 
-const sonAerographe = new Audio("./ressources/audio/aerographe.wav");
+const sonAerographe = new Audio("./assets/audio/aerographe.wav");
 sonAerographe.preload = "auto";
 sonAerographe.loop = true;
 
@@ -75,28 +75,28 @@ function ready() {
     colorR = 255 / 255;
     colorG = 0.0 / 255;
     colorB = 7 / 255;
-    updateCursor('../styles/img/spray-rouge.png', 0, 0);
+    updateCursor('../assets/img/spray-rouge.png', 0, 0);
   });
   const color_picker_2 = document.getElementById("color-picker-1");
   color_picker_2.addEventListener("click", () => {
     colorR = 29 / 255;
     colorG = 176 / 255;
     colorB = 252 / 255;
-    updateCursor('../styles/img/spray-bleu.png', 0, 0);
+    updateCursor('../assets/img/spray-bleu.png', 0, 0);
   });
   const color_picker_3 = document.getElementById("color-picker-2");
   color_picker_3.addEventListener("click", () => {
     colorR = 255 / 255;
     colorG = 119 / 255;
     colorB = 0.0 / 255;
-    updateCursor('../styles/img/spray-orange.png', 0, 0);
+    updateCursor('../assets/img/spray-orange.png', 0, 0);
   });
   const color_picker_4 = document.getElementById("color-picker-3");
   color_picker_4.addEventListener("click", () => {
     colorR = 255 / 255;
     colorG = 0.0 / 255;
     colorB = 203 / 255;
-    updateCursor('../styles/img/spray-rose.png', 0, 0);
+    updateCursor('../assets/img/spray-rose.png', 0, 0);
   });
 
   drawGrid();
@@ -194,7 +194,7 @@ if (effaceurDiv) {
     document.querySelectorAll(".color-picker").forEach((p) => p.classList.remove("active"));
     effaceurDiv.classList.add("active");
 
-    updateCursor('../styles/img/eraser.png', 16, 16);
+    updateCursor('../assets/img/eraser.png', 16, 16);
   });
 
   effaceurDiv.addEventListener("dblclick", clear);

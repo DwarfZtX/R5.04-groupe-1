@@ -21,5 +21,5 @@ function afficherMiniatures() {
 }
 
 function erreurMiniature() {
-    this.src = "./styles/img/example.png";
+    this.src = "./assets/img/example.png";
 }
